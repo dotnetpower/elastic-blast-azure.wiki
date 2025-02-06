@@ -18,6 +18,13 @@ Submit
 6. queries 과 query length 확인
     - 쿼리는 `/results/query_batches/batch_000.fa`,`/results/query_batches/batch_001.fa`, `/results/query_batches/batch_002.fa` 형태
 7. blast options 에서 taxnomy 핕터 설정이 된 경우 필터링 (도움 필요)
-8. 지정한 위치에 blastdb 가 존재 하는지 확인
+8. 지정한 위치에 blastdb 가 존재 하는지 확인, db 이름으로 포함된 파일을 찾는 구조
     - 본 예제에서는 다음과 같음.
       ![image](https://github.com/user-attachments/assets/d2088904-b125-4788-b482-35b153480706)
+9. 쿼리 파일을 업로드
+    - 로컬에 생성해둔 쿼리파일을 cloud 로 복사 batch_'azcopy cp /tmp/tmpni17r918/* https://<storage account>.blob.core.windows.net/results/query_batches/?<sas_token> --recursive=true'
+10. query length 파일 업로드
+    - /results/metadata/query_length.txt 로 length 만 기록
+11. 실제 submit 작업 시작
+    1. initialize cluster
+        - db 확인...
