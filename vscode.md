@@ -38,6 +38,13 @@ settings.json
 }
 ```
 
+# resolv.conf
+sudo nano /etc/resolv.conf
+```
+nameserver 8.8.8.8 
+nameserver 1.1.1.1
+```
+
 environment.md
 # Upgrade python 3.10 to 3.11 on Ubuntu 22.04
 
@@ -55,22 +62,17 @@ sudo add-apt-repository ppa:deadsnakes/ppa
 update & upgrade apt (it takes 3~5 minutes.)
 ```bash
 sudo apt update
-sudo apt upgrade
-```
+sudo apt upgrade -y
 
-Install python 3.11
-```bash
-sudo apt-get install python3.11
-```
+# Install python 3.11
+sudo apt-get install python3.11 -y
 
-check versions
-```bash
+
+# check versions
 python3 --version
 python3.11 --version
-```
 
-update alternatives
-```bash
+# update alternatives
 sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.10 1
 sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.11 2
 
@@ -85,7 +87,7 @@ python --version
 
 install pip
 ```bash
-sudo apt install python3-pip
+sudo apt install python3-pip -y
 ```
 
 check python & pip version
@@ -104,15 +106,21 @@ sudo pip uninstall virtualenv
 sudo -H pip install virtualenv
 ```
 
-# AWS cli install
-
-download AWS CLI Installer
+# apg pkg
 ```bash
-curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+sudo apt-get remove  python3-apt
+sudo apt-get install python3-apt
 ```
 
-install unzip package & unzip
+# AWS cli install
+
 ```bash
+# download AWS CLI Installer
+
+curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+
+# install unzip package & unzip
+
 sudo apt install unzip
 unzip awscliv2.zip
 ```
