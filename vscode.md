@@ -180,7 +180,7 @@ rm -f downloadazcopy-v10-linux
 rm -rf ./azcopy_linux_amd64_*/
 ```
 
-# install docker
+# install docker or use docker desktop with wsl integration
 ```bash
 sudo apt update
 sudo apt install -y apt-transport-https ca-certificates curl software-properties-common
