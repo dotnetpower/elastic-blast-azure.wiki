@@ -148,6 +148,10 @@ curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
 install kubectl using snap
 ```bash
 sudo snap install kubectl --classic
+
+#set alias
+echo "alias k='kubectl'" >> ~/.bashrc && source ~/.bashrc
+
 ```
 
 Now You will need to configure aws configure until your project is fully Azure-enabled.
