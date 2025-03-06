@@ -16,6 +16,7 @@ Submit
     - /results/metadata/elastic-blast-config.json 파일 형태로 저장 - azcopy 를 통해 sas token과 함께 파일 전송
 5. query split mode 를 판단 - 예제로 사용하는 JAIJZ01 의 경우 CLIENT 로 지정됨. `CLIENT | CLOUD_ONE_STAGE | CLOUD_TWO_STAGE `
 6. queries 과 query length 확인
+    - FASTAReader 클래스에서 batch_len 을 기준으로 몇개로 나눌지 판단.
     - 쿼리는 `/results/query_batches/batch_000.fa`,`/results/query_batches/batch_001.fa`, `/results/query_batches/batch_002.fa` 형태
 7. blast options 에서 taxnomy 핕터 설정이 된 경우 필터링 (도움 필요)
 8. 지정한 위치에 blastdb 가 존재 하는지 확인, db 이름으로 포함된 파일을 찾는 구조
